@@ -85,6 +85,7 @@
   // ---------- Butang Back Android ----------
   // Tutup modal paling atas dahulu, kemudian balik ke Home, baru keluar (minimize).
   var MODALS = [
+    ['ai-modal', 'closeAiChat'],
     ['calculator-backdrop', 'toggleCalculator'],
     ['category-form-modal', 'closeCategoryFormModal'],
     ['debt-form-modal', 'closeDebtFormModal'],
