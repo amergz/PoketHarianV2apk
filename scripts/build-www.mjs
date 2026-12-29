@@ -56,6 +56,7 @@ const LIBS = [
   { find: 'https://cdn.jsdelivr.net/npm/chart.js@4', local: 'vendor/chart.js', type: 'js', match: 'https://cdn.jsdelivr.net/npm/chart.js"' },
   { find: 'https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2', local: 'vendor/chartjs-datalabels.js', type: 'js' },
   { find: 'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap', local: 'vendor/poppins.css', type: 'css' },
+  { find: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap', local: 'vendor/jakarta.css', type: 'css' },
   { find: 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css', local: 'vendor/fontawesome.css', type: 'css' }
 ];
 
@@ -89,6 +90,13 @@ async function main() {
     return `var(--safe-area-inset-${side}, env(safe-area-inset-${side}${fb || ''}))`;
   });
   console.log(`  safe-area: ${safeCount} rujukan env() dikemas kini`);
+
+  // Kod web dikongsi dengan versi laman web, jadi jambatan native dipasang semasa build APK sahaja
+  if (!html.includes('native.js')) {
+    const at = html.lastIndexOf('</body>');
+    if (at < 0) throw new Error('Tak jumpa </body> dalam index.html');
+    html = html.slice(0, at) + '<script src="native.js"></script>\n' + html.slice(at);
+  }
 
   const leftover = html.match(/(src|href)=["']https?:\/\/[^"']+/g);
   if (leftover) console.warn('Amaran: masih ada rujukan luar:', leftover);
